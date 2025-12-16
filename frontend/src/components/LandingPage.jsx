@@ -4,14 +4,14 @@ import { useNavigate } from 'react-router-dom';
 export default function LandingPage({ onLogin }) {
   const navigate = useNavigate();
   const [userId, setUserId] = useState('');
-  const [password, setPassword] = useState('');
+  // const [password, setPassword] = useState('');
   const [otp, setOtp] = useState('');
   const [showOtpField, setShowOtpField] = useState(false);
   const [error, setError] = useState('');
 
   const handleGetOtp = () => {
-    if (!userId || !password) {
-      setError('Please enter both User ID and Password');
+    if (!userId) {
+      setError('Please enter User ID ');
       return;
     }
     if (userId.length !== 10) {
@@ -201,7 +201,7 @@ export default function LandingPage({ onLogin }) {
               />
             </div>
 
-            <div style={styles.inputGroup}>
+            {/* <div style={styles.inputGroup}>
               <label style={styles.label}>Password</label>
               <input
                 type="password"
@@ -210,7 +210,7 @@ export default function LandingPage({ onLogin }) {
                 onChange={(e) => setPassword(e.target.value)}
                 style={styles.input}
               />
-            </div>
+            </div> */}
 
             <button
               style={styles.button}
